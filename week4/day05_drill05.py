@@ -24,6 +24,12 @@ on paper first, base case included.
 
 
 def sum_recursive(items):
+    if len(items)==0:
+        return 0
+    return items[0]+sum_recursive(items[1:])
+    
+    
+    
     """Return the sum of the numbers in items, using recursion only.
 
     items may be empty. Do not use sum() or a loop: the base case is an empty
@@ -38,6 +44,13 @@ def sum_recursive(items):
 
 
 def max_recursive(items):
+    if len(items)==0:
+        raise ValueError('empty list')
+    if len(items)==1:
+        return items[0]
+    if items[0]>max_recursive(items[1:]):
+        return items[0]
+    return max_recursive(items[1:])
     """Return the largest item in items, using recursion only.
 
     items must not be empty; raise ValueError("max_recursive: empty list")
@@ -51,7 +64,20 @@ def max_recursive(items):
     raise NotImplementedError("max_recursive")
 
 
-def binary_search_recursive(items, target):
+def binary_search_recursive(items, target,low=0,high=None):
+    if high is None:
+        high=len(items)-1
+    if low>high:
+        return -1  
+    middle=(low+high)//2
+    if items[middle]==target:
+        return middle
+    
+    if items[middle]<target:
+        low=middle+1
+    elif items[middle]>target:
+        high=middle-1
+    return  binary_search_recursive(items, target,low,high)
     """Return the index of ANY item equal to target, or -1 - with recursion.
 
     items is ALREADY sorted ascending. Keep the same contract as yesterday's

@@ -91,3 +91,11 @@ Reading labs.
 | `week4/day03_readinglab3.py` | own snippet | selection vs insertion on one list: swaps vs shifts, and the list after each pass |
 | `week4/day04_readinglab4.py` | own snippet | the call stack as indented `print`s; fib's call count 15 → 67 → 177 |
 | `week4/day05_readinglab5.py` | own snippet | `sys.getrecursionlimit()`; 2000 items break recursion, 2000 items do not break a loop |
+
+## Practice
+
+Review drills that sit between weeks: one function per night, no new material.
+
+| File | What it does |
+|---|---|
+| `practice/test_break_practice.py` | six review drills for the 7–12 Dec exam break — merge two sorted lists, first unique character, lower bound, recursive flatten, balanced brackets, BFS grid distance |

@@ -289,3 +289,14 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 - Q: why does `fib(5)` make **15** calls for an answer of 5? A: `fib(n-1)` and `fib(n-2)` are independent calls with no shared memory, so each branch rebuilds the same smaller answers — `fib(2)` is computed three times.
 - A recursive function repeats through **the smaller call**, not through a `while`: the loop's counter never shrinks, and the frame that loops is the same frame that already asked.
 - `calls[0] += 1` counts across frames because it mutates the list item; `calls += 1` would rebind a local name and need `global`.
+
+### Day 5 — 2026-11-29 · recursion over lists, and the ceiling
+
+**Shipped:** `week4/day05_drill05.py` prints `all drills pass` — `sum_recursive`, `max_recursive`, `binary_search_recursive`, all recursion-only. Reading lab 5 `week4/day05_readinglab5.py` **6/6**; `ACTUAL` matches, and the loop's `1999000` next to the `RecursionError` is the point of the lab.
+
+**Bug:** `UnboundLocalError: cannot access local variable 'value'` at `week4/day05_drill05.py:28` — `value += items[0]` made `value` local, so the empty-list branch read it unbound; fixed by returning `items[0] + sum_recursive(items[1:])` and deleting the module-level accumulator. Then `RecursionError` at `:80` — the recursive call passed only `items, target`, so every frame reset to the full range; passing `low`/`high` fixed it.
+
+**Learned:**
+- A base case must return an answer; the empty-list `raise` is a guard, so `max_recursive` needed a second base case at `len(items) == 1`.
+- Only arguments travel down and only return values travel up — a local set before the recursive call dies with the frame that set it.
+- Binary search shrinks `(low, high)` on the same list, so the index is already absolute and the recursive return is passed up unchanged; slicing would have made it relative.

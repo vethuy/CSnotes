@@ -55,12 +55,18 @@ if __name__ == "__main__":
 
 '''PREDICTION - write before running.
 
-1) recursion limit = ?
-2) loop 2000 items = ?
-3) recursion 100   = ?
-4) recursion 2000  -> a number, or an exception?  Which type, which message?
-5) depth(0)        -> which type, which message?
-6) Are the two exception messages the same?  Why?
+1) recursion limit = ? maximum 1000
+2) loop 2000 items = ? 0+1+2+...+1999=(0+1999)*2000/2=1999000
+3) recursion 100   = ? 0+1+2+...+99=(0+99)*100/2=4950
+4) recursion 2000  ->2000 over the limit so got a recursion error/maximum recursion depth exceeded a number
+5) depth(0)        -> depth(0)->1+depth(1)->2+depth...forever so it got recursion error/maximum recursion depth exceeded a number
+6) Are the two exception messages the same?  Why? yes. both message is recursion depth over the limt.
 
 ACTUAL - paste after running.
+recursion limit    1000
+loop 2000 items    1999000
+recursion 100      4950
+recursion 2000    raises RecursionError - maximum recursion depth exceeded
+depth(0)          raises RecursionError - maximum recursion depth exceeded
+6/6
 '''
