@@ -311,3 +311,18 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 - Q: why can a jump-swap pass every sort check? A: the check reads only the returned order, while the docstring's claim is the move pattern, so `12 passed` never tests whether the algorithm is insertion sort.
 - `result[0:i]` copies the prefix's values and `range(i)` walks its positions — a swap needs the position, so the old body's `result.index(j)` was only buying back an index the loop already had.
 - `bubble_sort`'s `count` (`week4/day06_algorithms.py:66`) is never incremented, so `-count` at `:69` shrinks nothing; the exit is `result != old`, one whole-list copy per pass.
+
+## Week 5 — 7 Dec–13 Dec 2026
+
+### Day 1 — 2026-12-01 · stack, brackets, and the check that lied
+
+**Shipped:** `week5/day01_drill01.py` prints `all drills pass` — `is_balanced`, `bracket_depth`, `first_unmatched`, all stack-based. Reading lab 1 `week5/day01_readinglab1.py` **8/8**; `ACTUAL` matches, and `([)]` / `{[}]` are the cases where the counter says True and the stack says False.
+
+**Bug:** `bracket_depth` first counted **closed pairs** — `depth += 1` on every successful pop at `week5/day01_drill01.py:73` — instead of the peak number open at once. It returned `2` for `"()()"` and `3` for `"(()())"`, while the docstring says `1` and `2`; every check still passed because all the depth examples (`"()"`, `"([{}])"`, `"a(b[c]d)e"`, `"((()))"`) happen to have pair count equal to max depth. Fixed by recording `len(stack)` on each push and returning the high-water mark. Earlier, `")("` crashed with `IndexError` at `:29` — `stack[-1]` on an empty list — and the guard belongs only inside the closer branch, because an empty stack at the end means balanced.
+
+**Learned:**
+- Q: how can code pass every check and still be wrong? A: the checks are examples; the docstring is the contract. `depth` matched all four checked strings and failed `"()()"`.
+- The current nesting depth is `len(stack)`; the answer is the largest value it ever took, not how many pairs closed.
+- A stack of bare characters cannot answer `first_unmatched` — `"(("` needs the **oldest** opener's index, so each entry carries its position.
+- Totals canceling is not order: `([)]` and `{[}]` both sum to zero and both fail the stack.
+

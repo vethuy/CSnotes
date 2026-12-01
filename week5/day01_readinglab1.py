@@ -50,26 +50,28 @@ if __name__ == "__main__":
 
 
 '''PREDICTION - write before running.
-
-1)
-2)
-3)
-4)
-5)
-6)
-7)
-8)
+lets analyse two function:
+counts_say_balanced(text):check opening if open.count+=1 if closing->find matching then count-=1. if all value in counts is 0.True
+stack_says_balanced(text):is the method that i use in drill.if stack is empty.True
+1) counts ('([)]')  =(+1 [+1 )-1 ]-1 all 0 True
+2) stack  ('([)]')  =['(']->['(','['] ')' doesnt match '[' False
+3) counts ('{[}]')  ={+1 [+1 }-1 ]-1 all 0 True
+4) stack  ('{[}]')  =} doesnt match [  False
+5) counts ('((')    =(+1 (+1  not all 0 False
+6) stack  ('((')    =stack not empty ->False
+7) counts ('()')    =(+1 )-1 all 0 True
+8) stack  ('()')    =stack empty->True
 
 ACTUAL - paste after running.
 
-1)
-2)
-3)
-4)
-5)
-6)
-7)
-8)
+1) counts ('([)]')  = True
+2) stack  ('([)]')  = False
+3) counts ('{[}]')  = True
+4) stack  ('{[}]')  = False
+5) counts ('((')    = False
+6) stack  ('((')    = False
+7) counts ('()')    = True
+8) stack  ('()')    = True
 
-
+8/8 well done
 '''

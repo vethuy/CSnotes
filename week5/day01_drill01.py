@@ -20,6 +20,28 @@ stack: append puts an opener on top, pop takes the newest one back off.
 
 
 def is_balanced(text):
+    table={')':'(',']':'[','}':'{'}
+    content=[]
+    stack=[]
+    for i in text:
+        if i in table.values():
+            content.append(i)
+            stack.append(i)
+        elif i in table:
+            content.append(i)
+            if len(stack)==0:
+                return False
+            elif stack[-1]==table[i]:
+                stack.pop(-1)
+            else:
+                return False
+    if len(content)==0:
+        return True
+    elif len(stack)==0:
+        return True
+    else:
+        return False
+
     """Return True when every (), [] and {} in text is properly nested.
 
     Other characters are ignored. An empty string is balanced. A closer with
@@ -33,10 +55,29 @@ def is_balanced(text):
     is_balanced("(()")        -> False
     is_balanced(")(")         -> False
     """
-    raise NotImplementedError("is_balanced")
+    
 
 
 def bracket_depth(text):
+    if is_balanced(text)==False:
+        raise ValueError(text,'is not balanced')
+    table={')':'(',']':'[','}':'{'}
+    stack=[]
+    depth=0
+    maxlen=0
+    for i in text:
+        if i in table.values():
+            stack.append(i)
+            maxlen=len(stack)
+        elif i in table:
+            if stack[-1]==table[i]:
+                stack.pop(-1)
+                depth+=1
+    if depth>maxlen:
+        return maxlen
+    return depth
+
+
     """Return the maximum number of open brackets at once, or raise ValueError.
 
     Only (), [] and {} count; other characters are ignored. A flat "()" has
@@ -54,6 +95,24 @@ def bracket_depth(text):
 
 
 def first_unmatched(text):
+    if is_balanced(text)==True:
+        return -1
+    table={')':'(',']':'[','}':'{'}
+    index=-1
+    stack=[]
+    for i in text:
+        index+=1
+        if i in table.values():
+            stack.append((i,index))
+        elif i in table:
+            if len(stack)==0:
+                return index
+            elif stack[-1][0]==table[i]:
+                stack.pop(-1)
+            else:
+                return index
+    return stack[0][1]
+    
     """Return the index of the first bracket that breaks the rule, or -1.
 
     A closer that cannot match the newest opener returns that closer's index.
