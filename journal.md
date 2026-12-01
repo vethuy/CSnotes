@@ -270,7 +270,7 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 
 ### Day 3 — 2026-11-27 · selection and insertion, one loop that never moved
 
-**Shipped:** reading lab 3 `week4/day03_readinglab3.py` **9/9**, all eight predictions matched the run. `week4/day03_drill03.py` prints `all drills pass` — `min_index` and `selection_sort` are done, and `insertion_sort` sorts correctly (every 5–8-item permutation and 20 000 random lists with duplicates agree with `sorted()`) but its body at `:79–:85` is a prefix swap, not the shift-only/`insert` shape the docstring and its `FUNCTION INTRODUCTION` describe. Rewrite it and re-run tomorrow.
+**Shipped:** reading lab 3 `week4/day03_readinglab3.py` **9/9**, all eight predictions matched the run. `week4/day03_drill03.py` prints `all drills pass` — `min_index` and `selection_sort` are done, and `insertion_sort` sorts correctly (every 5–8-item permutation and 20 000 random lists with duplicates agree with `sorted()`) but its body at `:79–:85` is a prefix swap, not the shift-only/`insert` shape the docstring and its `FUNCTION INTRODUCTION` describe. (fixed)
 
 **Bug:** `for j in result[0:i]` over the prefix compared each `j` with a fixed `value = result[i]` and swapped `result[j]` with `result[i]`, so a run with two items bigger than `value` does not slide the prefix left the way the docstring says — the passing checks prove it sorts on the inputs tried, not that it is insertion sort. `return items.index(min)` at `week4/day03_drill03.py:33` searches from index 0, so `min_index([1, 3, 1], 1)` returns `0`, not `2` — left open on purpose, it does not affect `selection_sort`.
 
@@ -300,3 +300,14 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 - A base case must return an answer; the empty-list `raise` is a guard, so `max_recursive` needed a second base case at `len(items) == 1`.
 - Only arguments travel down and only return values travel up — a local set before the recursive call dies with the frame that set it.
 - Binary search shrinks `(low, high)` on the same list, so the index is already absolute and the recursive return is passed up unchanged; slicing would have made it relative.
+
+### Day 6 — 2026-12-01 · four algorithms, twelve tests
+
+**Shipped:** `week4/day06_algorithms.py` — `linear_search`, `binary_search`, `bubble_sort`, `insertion_sort` — and `week4/day06_test_algorithms.py`; `python -m pytest week4/day06_test_algorithms.py -v` → `12 passed`. `week4/day03_drill03.py`'s `insertion_sort` was rewritten at `:78–:84`, and the file still prints `all drills pass`.
+
+**Bug:** `week4/day03_drill03.py:78–:84` and `week4/day06_algorithms.py:88–:94` run the same prefix swap, not the "slide the bigger items one place right, `insert` into the gap" the day-3 docstring and `FUNCTION INTRODUCTION` describe — after `result[i],result[j]=result[j],result[i]` the item at `i` is the displaced bigger one, and the next `j` compares that. Both files pass anyway because their checks only compare the returned list with `sorted()`.
+
+**Learned:**
+- Q: why can a jump-swap pass every sort check? A: the check reads only the returned order, while the docstring's claim is the move pattern, so `12 passed` never tests whether the algorithm is insertion sort.
+- `result[0:i]` copies the prefix's values and `range(i)` walks its positions — a swap needs the position, so the old body's `result.index(j)` was only buying back an index the loop already had.
+- `bubble_sort`'s `count` (`week4/day06_algorithms.py:66`) is never incremented, so `-count` at `:69` shrinks nothing; the exit is `result != old`, one whole-list copy per pass.

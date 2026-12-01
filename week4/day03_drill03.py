@@ -75,13 +75,12 @@ def selection_sort(items):
 # FUNCTION INTRODUCTION: result.insert(pos, value) shifts everything from pos
 # right and puts value there - see week1/day05_days_between.py:26.
 def insertion_sort(items):
-    result=list(items)
-    for i in range(1,len(items)):
-        value=result[i]
-        for j in result[0:i]:
-            if value<j:
-                ind=result.index(j)
-                result[ind],result[i]=result[i],result[ind]           
+    result=items.copy()
+    for i in range(1,len(result)):
+        if result[i]<result[i-1]:
+            for j in range(i):
+                if result[i]<result[j]:
+                    result[i],result[j]=result[j],result[i]
     return result
 
     """Return a NEW list, sorted ascending, using insertion sort.

@@ -21,6 +21,10 @@ not a `print("all drills pass")` line.
 
 
 def linear_search(items, target):
+    for i in items:
+        if i == target:
+            return items.index(i)
+    return -1
     """Return the index of the first item equal to target, or -1.
 
     Complexity: O(n) time, O(1) space - the list may be unsorted, and in the
@@ -33,6 +37,17 @@ def linear_search(items, target):
 
 
 def binary_search(items, target):
+    lo=0
+    hi=len(items)-1
+    while lo<=hi:
+        middle=(lo+hi)//2
+        if items[middle]==target:
+            return middle
+        elif items[middle]>target:
+            hi=middle-1
+        elif items[middle]<target:
+            lo=middle+1
+    return -1
     """Return the index of any item equal to target, or -1.
 
     Complexity: O(log n) time, O(1) space. Precondition: items is sorted
@@ -46,6 +61,17 @@ def binary_search(items, target):
 
 
 def bubble_sort(items):
+    result=items.copy()
+    old=None
+    count=0
+    while result!=old:
+        old=result.copy()
+        for i in range(len(result)-1-count):
+            if result[i]>result[i+1]:
+                result[i],result[i+1]=result[i+1],result[i]
+                
+            
+    return result
     """Return a new list with the same items sorted ascending.
 
     Complexity: O(n^2) time, O(n) space for the copy. Worst and average are
@@ -59,6 +85,13 @@ def bubble_sort(items):
 
 
 def insertion_sort(items):
+    result=items.copy()
+    for i in range(1,len(result)):
+        if result[i]<result[i-1]:
+            for j in range(i):
+                if result[i]<result[j]:
+                    result[i],result[j]=result[j],result[i]       
+    return result
     """Return a new list with the same items sorted ascending.
 
     Complexity: O(n^2) time, O(n) space. Each new item slides left over the
