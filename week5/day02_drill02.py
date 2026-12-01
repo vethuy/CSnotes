@@ -87,17 +87,17 @@ def round_robin(players, tickets):
         return []
     elif (len(players)==0 or len(tickets)==0) or len(players)!=len(tickets):
         raise ValueError('not a vaild')
-    queue=deque(players.copy())
+    queue=deque(zip(players,tickets))
     result=[]
-    for i in tickets:
-        if i<0:
+    while len(queue)>0:
+        name,left=queue.popleft()
+        if left<0:
             raise ValueError('not a vaild')
-        while i!=0:
-            i-=1
-            queue.rotate(-1)
-        result.append(queue[-1])
-        queue.pop()
-
+        left-=1
+        if left<=0:
+            result.append(name)
+        else:
+            queue.append((name,left))
     return result
 
     """Return player names in the order their tickets run out.

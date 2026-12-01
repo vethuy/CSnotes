@@ -330,10 +330,10 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 
 **Shipped:** `week5/day02_drill02.py` prints `all drills pass` — `simulate_printer`, `hot_potato`, `round_robin`. Reading lab 2 `week5/day02_readinglab2.py` **3/5**; predictions 3 and 4 missed the trace, and `ACTUAL` matches the run.
 
-**Bug:** `IndexError: list index out of range` and `AssertionError` at `week5/day02_drill02.py:129` — `queue[i]=queue[i-steps]` at `:57` wrote each slot from a slot the same loop had already overwritten, so `"a"` vanished and `"c"` doubled; replaced by `deque.rotate(-steps)` then `pop()`. `round_robin` still serves `queue[-1]` at `:98`, so a 0-ticket player finishes out of line order — `(["a","b"],[0,0])` returns `["b","a"]` where the docstring wants `["a","b"]` — and no check passes a 0.
+**Bug:** `IndexError: list index out of range` and `AssertionError` at `week5/day02_drill02.py:129` — `queue[i]=queue[i-steps]` at `:57` wrote each slot from a slot the same loop had already overwritten, so `"a"` vanished and `"c"` doubled; replaced by `deque.rotate(-steps)` then `pop()`. `round_robin` first used a ticket count as a rotation distance (`rotate(-1)` per ticket, then take `queue[-1]`), which put the finish order wrong on 5 of 12 two-to-three-player cases with tickets 1–2 — `(["a","b"],[2,2])` returned `["b","a"]` where the docstring wants `["a","b"]` — while all three checks passed; rebuilt as a `deque(zip(players, tickets))` that serves the front pair, spends one ticket, and requeues only above 0, and it now agrees with the rule on all 336 cases of 0–3 tickets for 2–4 players.
 
 **Learned:**
 - Q: which line costs O(n) on every serve? A: `week5/day02_readinglab2.py:25` — `list.pop(0)` removes the front and shifts every remaining item one slot left, while `deque.popleft()` moves nothing.
-- A rotate keeps every name; assigning into the same list it reads from is what lost one and duplicated another.
+- A ticket is how many serves a player still needs, not how far to walk the line; the count has to travel *in* the queue with the name, or it stays behind in the loop.
 - `range(steps - 1)` is one move at `steps = 2`, and the player counted *on* is the front after those moves, not the skipped one.
 
