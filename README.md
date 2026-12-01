@@ -92,6 +92,28 @@ Reading labs.
 | `week4/day04_readinglab4.py` | own snippet | the call stack as indented `print`s; fib's call count 15 → 67 → 177 |
 | `week4/day05_readinglab5.py` | own snippet | `sys.getrecursionlimit()`; 2000 items break recursion, 2000 items do not break a loop |
 
+## Week 5
+
+| File | What it does |
+|---|---|
+| `week5/day01_drill01.py` | `is_balanced`, `bracket_depth`, `first_unmatched` — a list used as a LIFO stack, and the bracket it cannot close |
+| `week5/day02_drill02.py` | `simulate_printer`, `hot_potato`, `round_robin` — a FIFO queue, requeue at the back, and `deque.popleft()` |
+| `week5/day03_drill03.py` | `parse_grid`, `find_char`, `neighbours` — a grid as equal-length strings, cells found in reading order, four-way neighbours |
+| `week5/day04_drill04.py` | `distance_map`, `shortest_path`, `farthest_cell` — BFS distances, the parent map, and a rebuilt shortest path |
+| `week5/day05_drill05.py` | `count_regions`, `largest_region`, `flood_fill` — DFS regions, a visited set, and a recoloured copy |
+| `week5/day06_maze.py` | capstone: `parse_maze`, `bfs_shortest_path`, `path_to_directions`, `solve_maze` |
+| `week5/day06_test_maze.py` | twelve `pytest` tests for the maze solver; starts as 12 failed stubs, done at 12 passed |
+
+Reading labs.
+
+| File | Source | What it exercises |
+|---|---|---|
+| `week5/day01_readinglab1.py` | own snippet | counting brackets vs stacking them; `([)]` and `{[}]` pass the counter |
+| `week5/day02_readinglab2.py` | own snippet | `list.pop(0)` shifts every item, `deque.popleft()` does not; a hot-potato trace |
+| `week5/day03_readinglab3.py` | own snippet | neighbours at a corner, an edge and the centre; `parse_grid` rejecting ragged input |
+| `week5/day04_readinglab4.py` | own snippet | BFS pops in distance order; the parent map rebuilds the path backwards |
+| `week5/day05_readinglab5.py` | own snippet | DFS with an explicit stack; regions that touch only at a corner |
+
 ## Practice
 
 Review drills that sit between weeks: one function per night, no new material.
