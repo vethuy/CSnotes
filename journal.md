@@ -326,3 +326,14 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 - A stack of bare characters cannot answer `first_unmatched` — `"(("` needs the **oldest** opener's index, so each entry carries its position.
 - Totals canceling is not order: `([)]` and `{[}]` both sum to zero and both fail the stack.
 
+### Day 2 — 2026-12-01 · the queue, rotations, and one off-by-one
+
+**Shipped:** `week5/day02_drill02.py` prints `all drills pass` — `simulate_printer`, `hot_potato`, `round_robin`. Reading lab 2 `week5/day02_readinglab2.py` **3/5**; predictions 3 and 4 missed the trace, and `ACTUAL` matches the run.
+
+**Bug:** `IndexError: list index out of range` and `AssertionError` at `week5/day02_drill02.py:129` — `queue[i]=queue[i-steps]` at `:57` wrote each slot from a slot the same loop had already overwritten, so `"a"` vanished and `"c"` doubled; replaced by `deque.rotate(-steps)` then `pop()`. `round_robin` still serves `queue[-1]` at `:98`, so a 0-ticket player finishes out of line order — `(["a","b"],[0,0])` returns `["b","a"]` where the docstring wants `["a","b"]` — and no check passes a 0.
+
+**Learned:**
+- Q: which line costs O(n) on every serve? A: `week5/day02_readinglab2.py:25` — `list.pop(0)` removes the front and shifts every remaining item one slot left, while `deque.popleft()` moves nothing.
+- A rotate keeps every name; assigning into the same list it reads from is what lost one and duplicated another.
+- `range(steps - 1)` is one move at `steps = 2`, and the player counted *on* is the front after those moves, not the skipped one.
+

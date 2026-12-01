@@ -18,9 +18,20 @@ moves - arrive at the back, leave from the front, requeue at the back - and
 LOAD: 1 drill, 3 functions, about 20-25 minutes. Work one queue on paper:
 write the line after every serve, including the one that requeues.
 """
-
+from collections import deque
 
 def simulate_printer(jobs):
+    time=0
+    result=[]
+    for i in jobs:
+        if i[1]<=0:
+            raise ValueError('reject 0 page')
+        time+=i[1]
+        result.append((i[0],time))
+    if len(jobs)==0:
+        return []
+    return result
+
     """Return (name, finish_minute) pairs in completion order.
 
     jobs is a list of (name, pages) pairs, served in the order given. One page
@@ -37,6 +48,21 @@ def simulate_printer(jobs):
 
 
 def hot_potato(players, steps):
+    if len(players) <=0 or steps<=0:
+        raise ValueError('at least 1 player/1 steps')
+    queue=deque(players.copy())
+    winner=''
+    while winner=='':
+        queue.rotate(-steps)
+        if len(queue)==1:
+            winner=queue[0] 
+        else:  
+            queue.pop()
+          
+    return winner
+
+
+
     """Return the winner of the counting-out game.
 
     players is a list of names standing in a circle. Starting from the first
@@ -50,13 +76,30 @@ def hot_potato(players, steps):
     hot_potato(["a", "b", "c"], 2)   -> "c"
     hot_potato(["a", "b", "c"], 3)   -> "b"
     """
-    raise NotImplementedError("hot_potato")
+    
 
 
 # FUNCTION INTRODUCTION: collections.deque(items) is a list with O(1) appends
 # at both ends: append puts an item at the back and popleft takes the front
 # one off. Use it for a queue; list.pop(0) shifts every other item left.
 def round_robin(players, tickets):
+    if len(players)==0 and  len(tickets)==0:
+        return []
+    elif (len(players)==0 or len(tickets)==0) or len(players)!=len(tickets):
+        raise ValueError('not a vaild')
+    queue=deque(players.copy())
+    result=[]
+    for i in tickets:
+        if i<0:
+            raise ValueError('not a vaild')
+        while i!=0:
+            i-=1
+            queue.rotate(-1)
+        result.append(queue[-1])
+        queue.pop()
+
+    return result
+
     """Return player names in the order their tickets run out.
 
     players and tickets are parallel lists of the same length. Each round

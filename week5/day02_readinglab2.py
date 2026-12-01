@@ -53,19 +53,23 @@ if __name__ == "__main__":
 
 '''PREDICTION - write before running.
 
-1)
-2)
-3)
-4)
-5)
+1)serve_with_list(["ann", "bo", "cy"]) repeat append(queue[0]) then pop it. so it return ["ann", "bo", "cy"]
+2)serve_with_deque(["ann", "bo", "cy"]) i search for some data. same answer(1) ["ann", "bo", "cy"] but list is array-based
+                                        it requires to shift left len(lst) - 1 items to fill the gap.this is the reason why list.pop(0) is O(n)
+3)hot potato, steps = 2" queue=["ann", "bo", "cy"]  for _ in range(1)(2 left move)  1.print("out:", 'cy' , "left:", ["ann", "bo"])
+                         2.print("out:", 'ann' , "left:", ["bo"])
+4)so the winner is 'bo'
+5)serve_with_list(["x", "y", "z"])=["x", "y", "z"]
 
 ACTUAL - paste after running.
 
-1)
-2)
-3)
-4)
-5)
-
+1) list  serve: ['ann', 'bo', 'cy']
+2) deque serve: ['ann', 'bo', 'cy']
+3) hot potato, steps = 2
+out: bo left: ['cy', 'ann']
+out: ann left: ['cy']
+4) winner: cy
+5) list after pop(0): ['x', 'y', 'z']
+3/5 wrong count  (1 left move not 2)
 
 '''
