@@ -21,6 +21,19 @@ neighbours of the centre, then write down their order before you type.
 
 
 def parse_grid(text):
+    rows=text.split('\n')
+    result=[]
+    for i in rows:
+        if i!='':
+            result.append(i)
+    if len(result)==0:
+         raise ValueError('empty text')
+    width=len(result[0])
+    for j in result:
+        if len(j)!=width:
+            raise ValueError('must same length')
+    return result
+        
     """Return the grid as a list of equal-length strings of characters.
 
     Blank lines are ignored. Every remaining line is one row, and every row
@@ -38,6 +51,16 @@ def parse_grid(text):
 
 
 def find_char(grid, ch):
+    if len(ch)==0 or len(ch)>1:
+        raise ValueError('ch must be one character')
+    result=[]
+    for row_index,row_content in enumerate(grid):
+        for col_index,col_content in enumerate(row_content):
+            if col_content==ch:
+                result.append((row_index,col_index))
+    return result
+
+
     """Return every (row, col) holding ch, in reading order.
 
     Reading order is row 0 left to right, then row 1, and so on. An empty
@@ -52,6 +75,24 @@ def find_char(grid, ch):
 
 
 def neighbours(grid, cell):
+    if grid==[] :
+        raise ValueError('not a vaild')
+    result=[]
+    max_rows=len(grid)
+    max_col=len(grid[0])
+    if not (0<=cell[0]<max_rows and 0<=cell[1]<max_col):
+        raise ValueError('cell out of range')
+    up=(cell[0]-1,cell[1])
+    left=(cell[0],cell[1]-1)
+    down=(cell[0]+1,cell[1])
+    right=(cell[0],cell[1]+1)
+    for nr,nc in (up,down,left,right):
+        if 0<=nc<max_col and 0<=nr<max_rows:
+            result.append((nr,nc))
+    return result
+
+
+
     """Return the in-bounds neighbours of cell, in the order up, down, left, right.
 
     grid is a list of equal-length strings, as parse_grid returns. Only the

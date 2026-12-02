@@ -54,23 +54,26 @@ if __name__ == "__main__":
 
 '''PREDICTION - write before running.
 
-1)
-2)
-3)
-4)
-5)
-6)
-7)
+1)neighbours(["abc", "def"], (0, 0))
+   a   b   c    a is (0,0)-->neighbours[(1,0),(0,1)]
+   d   e   f
+2)neighbours(["abc", "def"], (1, 1)) e is (1,1)-->neighbours[(0,1),(1,0),(1,2)]
+3)neighbours(["ab"], (0, 0)) a is (0,0)-->neightbours[(0,1)]
+4)neighbours(["abc", "def"], (1, 2)) f is (1,2)-->neighbours[(0,2),(1,1)]
+5)parse_grid("ab\n\ncd")) =['ab','cd']
+6)parse_grid("ab\nc") raise ValueError:"ragged grid"
+7)parse_grid("\n\n") raise ValueError:"empty grid"
 
 ACTUAL - paste after running.
 
-1)
-2)
-3)
-4)
-5)
-6)
-7)
+1) [(1, 0), (0, 1)]
+2) [(0, 1), (1, 0), (1, 2)]
+3) [(0, 1)]
+4) [(0, 2), (1, 1)]
+5) ['ab', 'cd']
+6) ValueError - ragged grid
+7) ValueError - empty grid
+7/7 
 
 
 '''

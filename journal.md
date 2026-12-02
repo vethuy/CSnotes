@@ -337,3 +337,14 @@ this file. Look Format definition: `CSstudy\RULES-BUILDFORMAT.md` §2.3.
 - A ticket is how many serves a player still needs, not how far to walk the line; the count has to travel *in* the queue with the name, or it stays behind in the loop.
 - `range(steps - 1)` is one move at `steps = 2`, and the player counted *on* is the front after those moves, not the skipped one.
 
+### Day 3 — 2026-12-02 · grids and neighbours
+
+**Shipped:** `week5/day03_drill03.py` prints `all drills pass` — `parse_grid`, `find_char`, `neighbours`. Reading lab 3 `week5/day03_readinglab3.py` **7/7**; `ACTUAL` matches the run, including both `ValueError` messages.
+
+**Bug:** `parse_grid("ab\n\n")` raised `ValueError: must same length` at `week5/day03_drill03.py:34` — the blank-line loop popped from the list it was walking, so one `""` survived; building a new filtered list fixed it. Then `neighbours(["abc", "def"], (0, 2))` failed the assert at `:141` — up/left were built with the column and row swapped and the result appended `(nc, nr)`; the correct pairs are `(row - 1, col)`, `(row + 1, col)`, `(row, col - 1)`, `(row, col + 1)`, returned as `(nr, nc)`.
+
+**Learned:**
+- Q: which line makes a corner cell have two neighbours and the centre four? A: `week5/day03_readinglab3.py:34` — `if 0 <= r < len(grid) and 0 <= c < len(grid[r])` drops the candidates that fall outside the grid.
+- `enumerate(grid)` then `enumerate(row)` gives the `(row, col)` pair; without the indices a character match has no position to report.
+- The output order is the direction order up, down, left, right, not reading order — `neighbours(["abc", "def"], (0, 0))` is `[(1, 0), (0, 1)]`, so down comes before right.
+
